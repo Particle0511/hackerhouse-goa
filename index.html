@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Hacker House Goa 2026</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inria+Serif:wght@400;700&display=swap" rel="stylesheet">
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= PAGE 1: HOME ================= -->
+  <main class="page-container" id="homePage">
+    <div class="hero-wrapper page1-bg">
+      <a href="#" class="logo-home-link"></a>
+      <button id="navToInputBtn" class="create-btn">Create Your Card</button>
+    </div>
+  </main>
+
+  <!-- ================= PAGE 2: INPUT FORM ================= -->
+  <main class="page-container" id="inputPage" style="display: none;">
+    <div class="hero-wrapper page2-bg">
+      <a href="#" class="logo-home-link"></a>
+      
+      <div class="form-container">
+        <div class="input-group full-width">
+          <label>Upload Your Photo</label>
+          <div class="file-upload-box" id="fileUploadBox">
+            <span id="fileNameDisplay">Choose image from Gallery</span>
+            <input type="file" id="photoInput" accept="image/png, image/jpeg, .heic, .heif">
+          </div>
+        </div>
+        <div class="input-group full-width">
+          <label>Full Name</label>
+          <input type="text" id="nameInput" placeholder="eg. Lucky Agrawal">
+        </div>
+        <div class="input-row">
+          <div class="input-group half-width">
+            <label>City</label>
+            <input type="text" id="cityInput" placeholder="eg. Pune City">
+          </div>
+          <div class="input-group half-width">
+            <label>Core Tech</label>
+            <input type="text" id="techInput" placeholder="e.g. Next.js">
+          </div>
+        </div>
+        <div class="input-row">
+          <div class="input-group half-width">
+            <label>Domain</label>
+            <input type="text" id="domainInput" placeholder="eg. Fintech">
+          </div>
+          <div class="input-group half-width">
+            <label>Pace/Vibe</label>
+            <input type="text" id="paceInput" placeholder="e.g. Sprint">
+          </div>
+        </div>
+        
+        <button id="generateCardBtn" class="create-btn form-submit-btn">Generate Your Card</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= PAGE 3: RESULT CARD ================= -->
+  <main class="page-container" id="resultPage" style="display: none;">
+    <div class="hero-wrapper page3-bg">
+      <a href="#" class="logo-home-link"></a>
+
+      <img src="assets/again_sign.png" alt="Generate Again" class="generate-again-sign" id="generateAgainBtn">
+
+      <div class="card-layout-container">
+        <div class="flip-hint" id="flipHint">Tap card to flip ↺</div>
+        
+        <div class="card-wrapper" id="cardWrapper">
+          <div class="card-inner" id="cardInner">
+            
+            <div class="card-face card-back-face"></div>
+
+            <div class="card-face card-front-face" id="cardToDownload">
+              <div class="card-data-overlay">
+                
+                <div class="custom-date">
+                  <span class="label">DATE:</span>
+                  <span class="val" id="displayDay"></span> / <span class="val" id="displayMonth"></span> / <span class="val">2026</span>
+                </div>
+
+                <div class="polaroid-group">
+                  <div class="css-polaroid-photo">
+                    <img id="displayPhoto" src="" alt="User Photo">
+                  </div>
+                  <div class="css-polaroid-logos">
+                    <img src="assets/Hacker house.png" class="logo-hh" alt="Hacker House">
+                    <img src="assets/goa_hindi.png" class="logo-goa" alt="Goa">
+                  </div>
+                </div>
+
+                <div class="details-block">
+                  <div class="detail-row"><span class="label">To,</span><span class="value to-name" id="displayName"></span></div>
+                  <div class="detail-row"><span class="label">ORIGIN POSTMARK,</span><span class="value" id="displayCity"></span></div>
+                  <div class="detail-row"><span class="label">CARGO,</span><span class="value" id="displayTech"></span></div>
+                  <div class="detail-row"><span class="label">SECTOR,</span><span class="value" id="displayDomain"></span></div>
+                  <div class="detail-row"><span class="label">DELIVERY PRIORITY,</span><span class="value" id="displayPace"></span></div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="action-buttons" id="actionButtons" style="opacity: 0; pointer-events: none;">
+          <button id="downloadBtn" class="create-btn action-btn">Download Your Card</button>
+          <button id="shareXBtn" class="create-btn action-btn">Share to X</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= EXPORT CONTAINER ================= -->
+  <div id="exportContainer" class="export-layout">
+    <div class="export-top-half">
+      
+      <div class="custom-date export-date">
+        <span class="label">DATE:</span>
+        <span class="val" id="exportDay"></span> / <span class="val" id="exportMonth"></span> / <span class="val">2026</span>
+      </div>
+
+      <div class="export-polaroid">
+        <div class="css-polaroid-photo">
+          <img id="exportPhoto" src="" alt="User Photo">
+        </div>
+        <div class="css-polaroid-logos">
+          <img src="assets/Hacker house.png" class="logo-hh" alt="Hacker House">
+          <img src="assets/goa_hindi.png" class="logo-goa" alt="Goa">
+        </div>
+      </div>
+
+      <div class="details-block export-details">
+        <div class="detail-row export-row"><span class="label">To,</span><span class="value to-name exp-name" id="exportName"></span></div>
+        <div class="detail-row export-row"><span class="label">ORIGIN POSTMARK,</span><span class="value" id="exportCity"></span></div>
+        <div class="detail-row export-row"><span class="label">CARGO,</span><span class="value" id="exportTech"></span></div>
+        <div class="detail-row export-row"><span class="label">SECTOR,</span><span class="value" id="exportDomain"></span></div>
+        <div class="detail-row export-row"><span class="label">DELIVERY PRIORITY,</span><span class="value" id="exportPace"></span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
