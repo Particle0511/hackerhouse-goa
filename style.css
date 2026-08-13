@@ -1,23 +1,28 @@
+/* =========================================
+   GLOBAL RESET & FONTS
+   ========================================= */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body, html { width: 100%; height: 100%; font-family: 'Inria Serif', serif; background-color: #042615; overflow: hidden; }
 
 /* =========================================
-   LAYOUT (Fixed & Scaled to Screen)
+   LAYOUT WRAPPERS (Fixed Canvas Auto-Scaling)
    ========================================= */
 .page-container { 
-  position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; overflow: hidden; 
+  position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; 
+  display: flex; align-items: center; justify-content: center;
   opacity: 1; transition: opacity 0.3s ease-in-out; 
 }
 
-/* This locks the app to exactly 1280x720, places it dead center, and scales it to fit ANY phone screen perfectly like a video */
 .hero-wrapper { 
-  position: absolute; 
-  top: 50%; 
-  left: 50%; 
+  position: relative; 
+  /* We build the app exactly for a 1280x720 desktop canvas */
   width: 1280px; 
   height: 720px; 
-  transform: translate(-50%, -50%) scale(min(calc(100vw / 1280), calc(100vh / 720)));
+  
+  /* MAGIC LINE: Automatically scales the 1280x720 canvas to fit perfectly inside ANY mobile or desktop screen without ever cropping it */
+  transform: scale(min(calc(100vw / 1280), calc(100vh / 720)));
   transform-origin: center center;
+  
   background-size: 100% 100%; 
   background-position: center; 
   background-repeat: no-repeat; 
@@ -30,34 +35,37 @@ body, html { width: 100%; height: 100%; font-family: 'Inria Serif', serif; backg
 .logo-home-link { position: absolute; top: 4%; left: 50%; transform: translateX(-50%); width: 50%; height: 22%; z-index: 10; cursor: pointer; }
 
 /* =========================================
-   UI ELEMENTS
+   BUTTON STYLES 
    ========================================= */
-.create-btn { position: absolute; left: 50%; bottom: 14%; transform: translateX(-50%); background-color: #032b18; color: #f2ce1b; font-family: 'Inria Serif', serif; font-size: 20px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 16px 50px; border: none; border-radius: 50px; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4); transition: transform 0.2s ease, background-color 0.2s ease; white-space: nowrap; z-index: 10; }
+.create-btn { position: absolute; left: 50%; bottom: 14%; transform: translateX(-50%); background-color: #032b18; color: #f2ce1b; font-family: 'Inria Serif', serif; font-size: 20px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 16px 50px; border: none; border-radius: 50px; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4); transition: transform 0.2s ease, background-color 0.2s ease; white-space: nowrap; }
 .create-btn:hover { transform: translateX(-50%) scale(1.05); background-color: #043820; }
 
+/* =========================================
+   PAGE 2: FORM STYLES
+   ========================================= */
 .form-container { position: absolute; top: 58%; left: 50%; transform: translate(-50%, -50%); width: 360px; display: flex; flex-direction: column; gap: 12px; }
 .input-row { display: flex; gap: 15px; width: 100%; }
 .input-group { display: flex; flex-direction: column; gap: 4px; }
 .full-width { width: 100%; }
 .half-width { width: 50%; }
 
-label { color: #000; font-weight: 700; font-size: 15px; margin-left: 5px; }
+label { color: #000; font-weight: 700; font-size: 14px; margin-left: 5px; }
 input[type="text"] { width: 100%; padding: 10px 15px; border: 1.5px solid #000; border-radius: 25px; background-color: #dbe4cd; font-family: 'Inria Serif', serif; font-size: 15px; color: #000; outline: none; }
 input[type="text"]::placeholder { color: #8c9b88; }
 .file-upload-box { position: relative; width: 100%; height: 50px; border: 1.5px solid #000; border-radius: 20px; background-color: #dbe4cd; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; }
-.file-upload-box span { color: #8c9b88; font-size: 15px; pointer-events: none; }
+.file-upload-box span { color: #8c9b88; font-size: 14px; pointer-events: none; }
 .file-upload-box input[type="file"] { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-.form-submit-btn { position: relative; bottom: auto; left: auto; transform: none; width: 100%; margin-top: 10px; border-radius: 30px; padding: 12px 0; }
+.form-submit-btn { position: relative; bottom: auto; left: auto; transform: none; width: 100%; margin-top: 10px; border-radius: 30px; padding: 14px 0; }
 .form-submit-btn:hover { transform: scale(1.02); }
 
 /* =========================================
-   3D CARD 
+   PAGE 3: 3D CARD & LAYOUT
    ========================================= */
 .generate-again-sign { position: absolute; top: 6%; left: 71%; width: 15%; cursor: pointer; z-index: 10; transition: transform 0.2s ease; }
 .generate-again-sign:hover { transform: scale(1.05) rotate(2deg); }
 
-.card-layout-container { position: absolute; top: 58%; left: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 15px; width: 450px; }
-.flip-hint { font-family: 'Inria Serif', serif; color: #f2ce1b; font-size: 20px; font-weight: bold; opacity: 0; transition: opacity 0.5s ease; pointer-events: none; }
+.card-layout-container { position: absolute; top: 58%; left: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 15px; width: 460px; }
+.flip-hint { font-family: 'Inria Serif', serif; color: #f2ce1b; font-size: 18px; font-weight: bold; opacity: 0; transition: opacity 0.5s ease; pointer-events: none; }
 
 .card-wrapper { perspective: 1500px; width: 100%; aspect-ratio: 1.48 / 1; opacity: 0; transform: translateY(-40px); transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); cursor: pointer; }
 .card-wrapper.show-card { opacity: 1; transform: translateY(0); }
@@ -69,18 +77,19 @@ input[type="text"]::placeholder { color: #8c9b88; }
 .card-front-face { background-image: url('assets/HHGOA_Front_2.jpg'); transform: rotateY(180deg); }
 
 /* =========================================
-   CARD DATA OVERLAY
+   PAGE 3: DYNAMIC CARD DATA OVERLAYS 
    ========================================= */
 .card-data-overlay { position: relative; width: 100%; height: 100%; pointer-events: none; }
 
-.custom-date { position: absolute; top: 8%; left: 7%; font-family: 'Courier Prime', monospace; font-size: 12px; }
+.custom-date { position: absolute; top: 8%; left: 7%; font-family: 'Courier Prime', monospace; font-size: 14px; }
 .custom-date .label { font-weight: 700; color: #111; margin-right: 5px; }
 .custom-date .val { font-weight: 400; color: #2c3e50; }
 
 .polaroid-group { 
-  position: absolute; top: 18%; left: 11%; width: 23%; height: 44%;
+  position: absolute; 
+  top: 18%; left: 11%; width: 23%; height: 44%;
   transform: rotate(-16deg); transform-origin: center center;
-  background-color: #fbfbfb; padding: 6px;     
+  background-color: #fbfbfb; padding: 7px;     
   box-shadow: -2px 10px 25px rgba(0,0,0,0.25); 
   display: flex; flex-direction: column;
 }
@@ -88,31 +97,33 @@ input[type="text"]::placeholder { color: #8c9b88; }
 .css-polaroid-photo { width: 100%; height: 82%; background-color: #000; overflow: hidden; }
 .css-polaroid-photo img { width: 100%; height: 100%; object-fit: cover; }
 
-.css-polaroid-logos { position: relative; width: 100%; height: 18%; display: flex; justify-content: center; align-items: center; margin-top: 1.5%; }
+.css-polaroid-logos {
+  position: relative; width: 100%; height: 18%;
+  display: flex; justify-content: center; align-items: center; margin-top: 1.5%;
+}
 .logo-hh { width: 95%; max-height: 85%; object-fit: contain; }
-.logo-goa { position: absolute; width: 17%; top: 2%; left: 54%; transform: translateX(-50%); }
+.logo-goa {
+  position: absolute; width: 17%; top: 2%; left: 54%;
+  transform: translateX(-50%);
+}
 
-.details-block { position: absolute; top: 38%; left: 45%; width: 43%; display: flex; flex-direction: column; gap: 8px; }
-.detail-row { display: flex; align-items: flex-end; border-bottom: 2px solid rgba(0,0,0,0.7); padding-bottom: 2px; }
-.detail-row .label { font-family: 'Courier Prime', monospace; font-size: 9px; font-weight: 700; color: #111; margin-right: 6px; white-space: nowrap; }
-.detail-row .value { font-family: 'Inria Serif', serif; font-size: 12px; font-weight: 400; color: #2c3e50; letter-spacing: 0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.to-name { font-size: 15px !important; }
+.details-block { position: absolute; top: 38%; left: 45%; width: 43%; display: flex; flex-direction: column; gap: 10px; }
+.detail-row { display: flex; align-items: flex-end; border-bottom: 1.5px solid rgba(0,0,0,0.7); padding-bottom: 1px; }
 
+.detail-row .label { font-family: 'Courier Prime', monospace; font-size: 10px; font-weight: 700; color: #111; margin-right: 6px; white-space: nowrap; }
+.detail-row .value { font-family: 'Inria Serif', serif; font-size: 13px; font-weight: 400; color: #2c3e50; letter-spacing: 0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.to-name { font-size: 16px !important; }
+
+/* Action Buttons */
 .action-buttons { display: flex; flex-direction: column; gap: 10px; width: 70%; transition: opacity 0.5s ease; }
-.action-btn { position: relative; bottom: auto; left: auto; transform: none; width: 100%; padding: 12px 0; border-radius: 30px; font-size: 16px; }
+.action-btn { position: relative; bottom: auto; left: auto; transform: none; width: 100%; padding: 12px 0; border-radius: 30px; font-size: 18px; }
 .action-btn:hover { transform: scale(1.03); }
 
 /* =========================================
-   EXPORT LAYOUT (Hidden from view)
+   HIDDEN EXPORT LAYOUT (For html2canvas)
    ========================================= */
-.export-layout { 
-  position: fixed; top: -9999px; left: -9999px; 
-  width: 1200px; height: 1620px; z-index: -9999; 
-  background-image: url('assets/Postcard.jpg'); 
-  background-size: 100% 100%; 
-}
+.export-layout { position: fixed; top: 0; left: 0; width: 1200px; height: 1620px; background-image: url('assets/Postcard.jpg'); background-size: 100% 100%; z-index: -9999; }
 .export-top-half { position: absolute; top: 0; left: 0; width: 100%; height: 50%; }
-
 .export-date { top: 8%; left: 7%; font-size: 24px; }
 
 .export-polaroid { 
